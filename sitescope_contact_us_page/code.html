@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SiteScope Contact</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ecae",
+                        "primary-dark": "#0da87e",
+                        "accent": "#ff4d4d",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#10221d",
+                        "glass-surface": "rgba(255, 255, 255, 0.05)",
+                        "glass-border": "rgba(255, 255, 255, 0.1)",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "2rem", "full": "9999px"},
+                    boxShadow: {
+                        'neon': '0 0 20px rgba(19, 236, 174, 0.15)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(16, 34, 29, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-input {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .glass-input:focus {
+            background: rgba(19, 236, 174, 0.05);
+            border-color: #13ecae;
+            outline: none;
+        }
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #10221d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #283934;
+            border-radius: 4px;
+        }
+        .blob-bg {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(19,236,174,0.15) 0%, rgba(16,34,29,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased overflow-x-hidden selection:bg-primary selection:text-black">
+<div class="relative flex min-h-screen w-full flex-col max-w-md mx-auto shadow-2xl overflow-hidden">
+<!-- Ambient Background Glows -->
+<div class="blob-bg top-[-50px] right-[-100px]"></div>
+<div class="blob-bg bottom-[20%] left-[-100px] w-[400px] h-[400px] opacity-60"></div>
+<!-- Top App Bar -->
+<div class="relative z-20 flex items-center p-4 pb-2 justify-between backdrop-blur-sm bg-background-light/80 dark:bg-background-dark/80 sticky top-0">
+<button class="text-slate-900 dark:text-white flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 24px;">arrow_back_ios_new</span>
+</button>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight flex-1 text-center pr-10">Contact Support</h2>
+</div>
+<main class="relative z-10 flex-1 flex flex-col px-5 pb-8">
+<!-- Headline Section -->
+<div class="mt-4 mb-6">
+<h2 class="text-slate-900 dark:text-white tracking-tight text-[32px] font-bold leading-[1.1] mb-3">Let's Build <br/><span class="text-primary">Together.</span></h2>
+<p class="text-slate-500 dark:text-gray-400 text-base font-normal leading-relaxed">Have a project in mind? Let's scope it out and build the future.</p>
+</div>
+<!-- Contact Cards -->
+<div class="space-y-4 mb-8">
+<!-- Email Card -->
+<div class="glass-panel rounded-xl p-4 flex items-center justify-between gap-3 group hover:border-primary/30 transition-colors">
+<div class="flex items-center gap-4 overflow-hidden">
+<div class="flex items-center justify-center rounded-lg bg-primary/10 shrink-0 size-12 text-primary">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<div class="flex flex-col overflow-hidden">
+<span class="text-xs text-gray-500 font-medium uppercase tracking-wider mb-0.5">Email Us</span>
+<p class="text-slate-900 dark:text-white text-sm font-medium truncate">unaezechimdi@gmail.com</p>
+</div>
+</div>
+<button class="shrink-0 text-gray-400 hover:text-primary transition-colors p-2 rounded-full hover:bg-primary/5">
+<span class="material-symbols-outlined" style="font-size: 20px;">content_copy</span>
+</button>
+</div>
+<!-- WhatsApp Card -->
+<div class="glass-panel rounded-xl p-4 flex items-center justify-between gap-3 group hover:border-primary/30 transition-colors">
+<div class="flex items-center gap-4 overflow-hidden">
+<div class="flex items-center justify-center rounded-lg bg-green-500/10 shrink-0 size-12 text-green-500">
+<!-- Using standard chat icon as whatsapp proxy since whatsapp isn't in material symbols standard set -->
+<span class="material-symbols-outlined">chat</span>
+</div>
+<div class="flex flex-col overflow-hidden">
+<span class="text-xs text-gray-500 font-medium uppercase tracking-wider mb-0.5">WhatsApp</span>
+<p class="text-slate-900 dark:text-white text-sm font-medium truncate">+234 9029975014</p>
+</div>
+</div>
+<button class="shrink-0 bg-primary/10 hover:bg-primary/20 text-primary text-xs font-bold py-2 px-4 rounded-lg transition-colors uppercase tracking-wide">
+                        Chat
+                    </button>
+</div>
+</div>
+<!-- Inquiry Form -->
+<div class="glass-panel rounded-2xl p-6 relative overflow-hidden">
+<!-- Decorative gradient line -->
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary to-transparent opacity-50"></div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">edit_note</span>
+                    Send a Message
+                </h3>
+<form class="flex flex-col gap-5">
+<!-- Name Input -->
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-semibold text-gray-400 uppercase tracking-wider ml-1" for="name">Your Name</label>
+<input class="glass-input w-full rounded-lg px-4 py-3 text-slate-900 dark:text-white placeholder-gray-600 text-sm focus:ring-0" id="name" placeholder="John Doe" type="text"/>
+</div>
+<!-- Project Type Dropdown -->
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-semibold text-gray-400 uppercase tracking-wider ml-1" for="project">Project Type</label>
+<div class="relative">
+<select class="glass-input w-full rounded-lg px-4 py-3 text-slate-900 dark:text-white bg-transparent appearance-none text-sm focus:ring-0" id="project">
+<option class="bg-background-dark text-gray-300">Web Application</option>
+<option class="bg-background-dark text-gray-300">Mobile App</option>
+<option class="bg-background-dark text-gray-300">E-commerce Site</option>
+<option class="bg-background-dark text-gray-300">Cost Estimation Tool</option>
+</select>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-gray-500">
+<span class="material-symbols-outlined text-lg">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Message Textarea -->
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-semibold text-gray-400 uppercase tracking-wider ml-1" for="message">Message</label>
+<textarea class="glass-input w-full rounded-lg px-4 py-3 text-slate-900 dark:text-white placeholder-gray-600 text-sm resize-none focus:ring-0" id="message" placeholder="Tell us about your project goals..." rows="4"></textarea>
+</div>
+<!-- Submit Button -->
+<button class="mt-2 w-full bg-primary hover:bg-primary-dark text-background-dark font-bold text-base py-3.5 rounded-xl shadow-neon transition-all duration-300 flex items-center justify-center gap-2 group transform active:scale-[0.98]" type="button">
+<span>Start Estimation</span>
+<span class="material-symbols-outlined transition-transform group-hover:translate-x-1">arrow_forward</span>
+</button>
+<!-- Cancel Action -->
+<button class="w-full text-gray-500 hover:text-accent text-sm font-medium py-2 transition-colors" type="button">
+                        Cancel Inquiry
+                    </button>
+</form>
+</div>
+<!-- Footer Location -->
+<div class="mt-8 flex flex-col items-center justify-center gap-2 text-center opacity-60">
+<div class="flex items-center justify-center size-10 rounded-full bg-primary/10 text-primary mb-1">
+<span class="material-symbols-outlined">location_on</span>
+</div>
+<p class="text-xs text-gray-400 font-medium">Based in Port Harcourt, NG</p>
+<p class="text-[10px] text-gray-600 uppercase tracking-widest">SiteScope © 2024</p>
+</div>
+</main>
+</div>
+</body></html>

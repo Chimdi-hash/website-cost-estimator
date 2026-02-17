@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SiteScope Admin Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary": "#13ecae", // Emerald Green
+              "accent": "#ef4444", // Red
+              "background-light": "#f6f8f7",
+              "background-dark": "#0f0f11", // Deep Charcoal
+              "glass-surface": "rgba(255, 255, 255, 0.05)",
+              "glass-border": "rgba(255, 255, 255, 0.1)",
+            },
+            fontFamily: {
+              "display": ["Space Grotesk", "sans-serif"],
+              "body": ["Noto Sans", "sans-serif"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "2xl": "2rem", "full": "9999px"},
+            backdropBlur: {
+              xs: '2px',
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .glass-card {
+            background: rgba(20, 25, 23, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+        .neon-glow {
+            box-shadow: 0 0 10px rgba(19, 236, 174, 0.2);
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white antialiased min-h-screen pb-24 relative overflow-x-hidden">
+<!-- Ambient Background Effects -->
+<div class="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
+<div class="absolute top-[-10%] left-[-10%] w-[50%] h-[40%] bg-primary/10 rounded-full blur-[100px]"></div>
+<div class="absolute bottom-[10%] right-[-5%] w-[40%] h-[30%] bg-blue-500/5 rounded-full blur-[100px]"></div>
+</div>
+<!-- Header -->
+<header class="sticky top-0 z-50 glass-card border-b-0 border-b-glass-border">
+<div class="flex items-center justify-between px-4 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center neon-glow">
+<span class="material-symbols-outlined text-primary text-2xl">radar</span>
+</div>
+<div>
+<h1 class="text-lg font-bold tracking-tight leading-none text-white">SiteScope</h1>
+<p class="text-[10px] text-gray-400 font-mono tracking-widest uppercase">Admin Panel • PHC</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative">
+<span class="material-symbols-outlined text-gray-300">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-accent rounded-full border border-background-dark"></span>
+</div>
+<div class="w-9 h-9 rounded-full bg-gradient-to-tr from-gray-700 to-gray-600 p-[1px]">
+<img alt="Admin Profile Picture" class="w-full h-full rounded-full object-cover" data-alt="Close up portrait of a confident man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvSaW93Bvb9QtafdbBJ5d2k9CUamwL_HB0p_S3eJnODBM1BashWxy06nyhyVbc-Xb-NNB3uphBDkJmMn0_lSphVQPXxVNuNB8G6zq76CufeOtIR9afaWqktyu7PIk8XGVxES3sIUCCpC0_Hl_uRdZ8i2igbi7mMeMRtNmZB4K52o5Zb1Wp6ps07WAQFvwkkrQ0NADsK4ljVfIKD4vLZcTgaE7HcNds8i_GxQQV5Rb720dN7SXFnr2yyKJJW0m6et80V72W2NaymHE"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Content Wrapper -->
+<main class="relative z-10 px-4 pt-6 space-y-8">
+<!-- Welcome & Date -->
+<div>
+<p class="text-gray-400 text-sm font-medium">Monday, Oct 24th</p>
+<h2 class="text-2xl font-bold text-white mt-1">Good Evening, Admin</h2>
+</div>
+<!-- KPI Stats (Horizontal Scroll) -->
+<div class="flex overflow-x-auto gap-4 pb-2 scrollbar-hide -mx-4 px-4 snap-x">
+<!-- Card 1 -->
+<div class="glass-card min-w-[240px] p-5 rounded-2xl snap-center relative overflow-hidden group">
+<div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary">analytics</span>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-gray-400 text-sm font-medium">Total Estimates</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-bold text-white">1,240</h3>
+<span class="text-primary text-xs font-bold bg-primary/10 px-1.5 py-0.5 rounded">+12%</span>
+</div>
+</div>
+<!-- Mini Chart Visual -->
+<div class="mt-4 h-8 flex items-end gap-1 opacity-80">
+<div class="w-1/6 bg-primary/20 h-[40%] rounded-sm"></div>
+<div class="w-1/6 bg-primary/30 h-[60%] rounded-sm"></div>
+<div class="w-1/6 bg-primary/40 h-[30%] rounded-sm"></div>
+<div class="w-1/6 bg-primary/50 h-[80%] rounded-sm"></div>
+<div class="w-1/6 bg-primary/80 h-[50%] rounded-sm"></div>
+<div class="w-1/6 bg-primary h-[90%] rounded-sm neon-glow"></div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="glass-card min-w-[240px] p-5 rounded-2xl snap-center relative overflow-hidden">
+<div class="absolute right-0 top-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl text-white">attach_money</span>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-gray-400 text-sm font-medium">Avg. Cost</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-bold text-white">₦450k</h3>
+<span class="text-primary text-xs font-bold bg-primary/10 px-1.5 py-0.5 rounded">+5%</span>
+</div>
+</div>
+<div class="mt-4 h-8 w-full">
+<svg class="w-full h-full overflow-visible" viewbox="0 0 100 20">
+<path d="M0 15 Q 20 18, 40 10 T 80 5 T 100 2" fill="none" stroke="#13ecae" stroke-linecap="round" stroke-width="2"></path>
+<path d="M0 15 Q 20 18, 40 10 T 80 5 T 100 2 V 25 H 0 Z" fill="url(#gradientGreen)" opacity="0.2"></path>
+<defs>
+<lineargradient id="gradientGreen" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#13ecae" stop-opacity="0.5"></stop>
+<stop offset="100%" stop-color="#13ecae" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="glass-card min-w-[240px] p-5 rounded-2xl snap-center relative overflow-hidden">
+<div class="absolute right-0 top-0 p-4 opacity-10">
+<span class="material-symbols-outlined text-6xl text-accent">warning</span>
+</div>
+<div class="flex flex-col gap-1">
+<p class="text-gray-400 text-sm font-medium">High Risk Estimates</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-bold text-white">8</h3>
+<span class="text-accent text-xs font-bold bg-accent/10 px-1.5 py-0.5 rounded">Action Req.</span>
+</div>
+</div>
+<div class="mt-4 flex gap-2">
+<div class="h-1.5 w-full bg-gray-700 rounded-full overflow-hidden">
+<div class="h-full bg-accent w-[35%]"></div>
+</div>
+</div>
+<p class="text-xs text-gray-500 mt-2 text-right">35% of daily total</p>
+</div>
+</div>
+<!-- Main Chart Section -->
+<section class="glass-card rounded-2xl p-5 border border-white/5">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h3 class="text-white text-lg font-bold">Traffic vs. Submissions</h3>
+<p class="text-gray-400 text-xs mt-1">Weekly Performance Overview</p>
+</div>
+<button class="text-primary hover:bg-primary/10 p-2 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-xl">more_horiz</span>
+</button>
+</div>
+<div class="relative h-48 w-full">
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between pointer-events-none">
+<div class="border-t border-dashed border-white/10 w-full h-0"></div>
+<div class="border-t border-dashed border-white/10 w-full h-0"></div>
+<div class="border-t border-dashed border-white/10 w-full h-0"></div>
+<div class="border-t border-dashed border-white/10 w-full h-0"></div>
+</div>
+<!-- SVG Chart -->
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none">
+<!-- Area Path -->
+<path d="M0 150 C 30 140, 60 100, 90 110 S 150 40, 180 50 S 240 80, 270 60 S 330 20, 360 30 V 190 H 0 Z" fill="url(#chartGradient)"></path>
+<!-- Line Path -->
+<path d="M0 150 C 30 140, 60 100, 90 110 S 150 40, 180 50 S 240 80, 270 60 S 330 20, 360 30" fill="none" stroke="#13ecae" stroke-linecap="round" stroke-width="3" vector-effect="non-scaling-stroke"></path>
+<defs>
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#13ecae" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#13ecae" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+</svg>
+<!-- Tooltip Simulation -->
+<div class="absolute top-[20%] left-[60%] -translate-x-1/2 flex flex-col items-center">
+<div class="bg-background-dark border border-primary/30 px-3 py-1.5 rounded-lg shadow-xl shadow-primary/10 mb-2">
+<span class="text-primary font-bold text-sm">32 New</span>
+</div>
+<div class="w-2.5 h-2.5 bg-primary rounded-full neon-glow border-2 border-background-dark"></div>
+<div class="w-[1px] h-20 bg-primary/20 mt-1 bg-gradient-to-b from-primary/50 to-transparent"></div>
+</div>
+</div>
+<div class="flex justify-between text-xs text-gray-500 font-mono mt-4 px-1">
+<span>Mon</span>
+<span>Tue</span>
+<span>Wed</span>
+<span>Thu</span>
+<span>Fri</span>
+<span>Sat</span>
+<span>Sun</span>
+</div>
+</section>
+<!-- Quick Actions Grid -->
+<section>
+<h3 class="text-white text-sm font-bold uppercase tracking-wider mb-3 px-1">Quick Actions</h3>
+<div class="grid grid-cols-2 gap-3">
+<button class="bg-white/5 hover:bg-white/10 active:scale-95 transition-all p-4 rounded-xl border border-white/5 flex flex-col items-center justify-center gap-2 group">
+<div class="p-2 rounded-full bg-primary/10 group-hover:bg-primary/20 text-primary">
+<span class="material-symbols-outlined">price_change</span>
+</div>
+<span class="text-gray-300 text-sm font-medium">Pricing Logic</span>
+</button>
+<button class="bg-white/5 hover:bg-white/10 active:scale-95 transition-all p-4 rounded-xl border border-white/5 flex flex-col items-center justify-center gap-2 group">
+<div class="p-2 rounded-full bg-blue-500/10 group-hover:bg-blue-500/20 text-blue-400">
+<span class="material-symbols-outlined">group</span>
+</div>
+<span class="text-gray-300 text-sm font-medium">Users</span>
+</button>
+<button class="bg-white/5 hover:bg-white/10 active:scale-95 transition-all p-4 rounded-xl border border-white/5 flex flex-col items-center justify-center gap-2 group">
+<div class="p-2 rounded-full bg-purple-500/10 group-hover:bg-purple-500/20 text-purple-400">
+<span class="material-symbols-outlined">file_download</span>
+</div>
+<span class="text-gray-300 text-sm font-medium">Export Data</span>
+</button>
+<button class="bg-white/5 hover:bg-white/10 active:scale-95 transition-all p-4 rounded-xl border border-white/5 flex flex-col items-center justify-center gap-2 group">
+<div class="p-2 rounded-full bg-orange-500/10 group-hover:bg-orange-500/20 text-orange-400">
+<span class="material-symbols-outlined">settings_suggest</span>
+</div>
+<span class="text-gray-300 text-sm font-medium">System</span>
+</button>
+</div>
+</section>
+<!-- Live Estimate Feed -->
+<section>
+<div class="flex items-center justify-between mb-3 px-1">
+<h3 class="text-white text-sm font-bold uppercase tracking-wider">Latest Submissions</h3>
+<a class="text-primary text-xs font-medium hover:underline" href="#">View All</a>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Item 1 -->
+<div class="glass-card p-4 rounded-xl border-l-2 border-l-primary flex items-center justify-between group cursor-pointer hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center border border-white/10">
+<span class="text-xs font-bold text-white">EO</span>
+</div>
+<div>
+<h4 class="text-white font-medium text-sm">Emeka O.</h4>
+<p class="text-gray-400 text-xs">E-commerce • <span class="text-gray-500">2m ago</span></p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-white font-bold font-mono">₦850k</p>
+<span class="text-[10px] font-bold text-yellow-500 bg-yellow-500/10 px-2 py-0.5 rounded-full uppercase tracking-wide">Review</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="glass-card p-4 rounded-xl border-l-2 border-l-gray-600 flex items-center justify-between group cursor-pointer hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gray-800 overflow-hidden border border-white/10">
+<img alt="TechCorp Logo" class="w-full h-full object-cover opacity-80" data-alt="Abstract corporate building logo style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2vYcCkSvlxspPkNTQnk4INob9y2fnEtkuFzX6hANNJRem-aWGhF0zzh9U151aDVga9X1O1Or3WzxXyLfMe4msdNSGyUbGxBqm0T1DEgG88UJ1aCC_zDXs4Pkal8Wyk2iV25ts7Do6i1teut4NjZd9QGNY3t7UWLqs4m1L0zDGu_QhD_Kabub1KdH5ZPGd2Pqjli_l36YuSZ0cPYf3WDnOvUkIopmJsjdjWWRJX1MX-b1kc2VPRk4puYbg7-N4tLsEePpFE5_wd8I"/>
+</div>
+<div>
+<h4 class="text-white font-medium text-sm">TechCorp Ltd.</h4>
+<p class="text-gray-400 text-xs">Portfolio • <span class="text-gray-500">15m ago</span></p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-white font-bold font-mono">₦150k</p>
+<span class="text-[10px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full uppercase tracking-wide">Pending</span>
+</div>
+</div>
+<!-- Item 3 (Alert) -->
+<div class="glass-card p-4 rounded-xl border-l-2 border-l-accent flex items-center justify-between group cursor-pointer hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center border border-white/10">
+<span class="text-xs font-bold text-white">JD</span>
+</div>
+<div>
+<h4 class="text-white font-medium text-sm">John D.</h4>
+<p class="text-gray-400 text-xs">Custom Web App • <span class="text-gray-500">1h ago</span></p>
+</div>
+</div>
+<div class="text-right">
+<p class="text-white font-bold font-mono">₦2.5M</p>
+<span class="text-[10px] font-bold text-accent bg-accent/10 px-2 py-0.5 rounded-full uppercase tracking-wide">High Risk</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Secure Mode Indicator -->
+<div class="flex justify-center pb-8 pt-4">
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-background-dark border border-white/5 shadow-inner">
+<span class="material-symbols-outlined text-primary text-sm">lock</span>
+<span class="text-[10px] text-gray-500 font-mono uppercase tracking-widest">Encrypted Admin Connection</span>
+</div>
+</div>
+</main>
+<!-- Floating Navigation Bar -->
+<nav class="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-md z-50">
+<div class="glass-card rounded-full p-2 flex justify-between items-center shadow-2xl shadow-black/50 border border-white/10">
+<a class="flex flex-col items-center justify-center w-14 h-14 rounded-full bg-primary text-background-dark shadow-[0_0_15px_rgba(19,236,174,0.4)]" href="#">
+<span class="material-symbols-outlined filled">dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center w-14 h-14 rounded-full text-gray-400 hover:text-white hover:bg-white/5 transition-colors" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+</a>
+<a class="flex flex-col items-center justify-center w-14 h-14 rounded-full text-gray-400 hover:text-white hover:bg-white/5 transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+</a>
+<a class="flex flex-col items-center justify-center w-14 h-14 rounded-full text-gray-400 hover:text-white hover:bg-white/5 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+</a>
+</div>
+</nav>
+</body></html>
